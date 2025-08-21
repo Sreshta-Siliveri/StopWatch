@@ -1,0 +1,150 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  /* Wooden background effect using gradients */
+  background: linear-gradient(45deg, #8b5e3c 25%, #7a4f2d 25%, #7a4f2d 50%, #8b5e3c 50%, #8b5e3c 75%, #7a4f2d 75%, #7a4f2d);
+  background-size: 60px 60px;
+  animation: woodMove 20s linear infinite;
+}
+
+@keyframes woodMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+/* Watermark styling */
+.background-watermark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+.background-watermark i {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.05);
+  animation: floatIcons 18s linear infinite;
+}
+.background-watermark i:nth-child(1) { top: 10%; left: 5%; }
+.background-watermark i:nth-child(2) { bottom: 20%; right: 15%; }
+.background-watermark i:nth-child(3) { top: 50%; right: 30%; }
+.background-watermark i:nth-child(4) { bottom: 40%; left: 25%; }
+.background-watermark i:nth-child(5) { top: 25%; right: 50%; }
+.background-watermark i:nth-child(6) { bottom: 10%; left: 60%; }
+
+@keyframes floatIcons {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.stopwatch-container {
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  border-radius: 25px;
+  padding: 40px 30px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.stopwatch-container h1 {
+  font-weight: 600;
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+
+#display {
+  font-size: 3.5rem;
+  margin: 25px 0;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 0 12px #ffd27f;
+  background: rgba(255,255,255,0.1);
+  padding: 15px 20px;
+  border-radius: 15px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.4);
+}
+
+.buttons {
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Gradient button colors */
+#startBtn {
+  background: linear-gradient(145deg, #5c3420, #9b7658);
+}
+#pauseBtn {
+  background: linear-gradient(145deg, #5c3420, #9b7658);
+}
+#resetBtn {
+  background: linear-gradient(145deg, #5c3420, #9b7658);
+}
+#lapBtn {
+  background: linear-gradient(145deg, #5c3420, #9b7658);
+}
+#clearLapsBtn {
+  background: linear-gradient(145deg, #5c3420, #9b7658);
+}
+
+button {
+  border: none;
+  border-radius: 50%;
+  width: 75px;
+  height: 75px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+  font-size: 1rem;
+}
+
+button:hover:not(:disabled) {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(255,255,255,0.9);
+}
+
+button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+#laps {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+#laps li {
+  background: rgba(255,255,255,0.15);
+  padding: 12px 15px;
+  margin: 8px auto;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 1rem;
+  color: #fff8e1;
+  box-shadow: 0 0 5px rgba(0,0,0,0.5);
+  animation: fadeIn 0.5s ease forwards;
+}
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}

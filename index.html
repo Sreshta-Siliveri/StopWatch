@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wooden Stopwatch</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="background-watermark">
+    <i class="fa-solid fa-stopwatch fa-8x"></i>
+    <i class="fa-solid fa-stopwatch fa-6x"></i>
+    <i class="fa-solid fa-stopwatch fa-5x"></i>
+    <i class="fa-solid fa-stopwatch fa-4x"></i>
+    <i class="fa-solid fa-stopwatch fa-7x"></i>
+    <i class="fa-solid fa-stopwatch fa-3x"></i>
+  </div>
+
+  <div class="stopwatch-container">
+    <h1><i class="fa-solid fa-stopwatch"></i> Stopwatch</h1>
+    <div id="display">00:00:00</div>
+
+    <div class="buttons">
+      <button id="startBtn"><i class="fa-solid fa-play fa-2x"></i></button>
+      <button id="pauseBtn" disabled><i class="fa-solid fa-pause fa-2x"></i></button>
+      <button id="resetBtn" disabled><i class="fa-solid fa-rotate-left fa-2x"></i></button>
+      <button id="lapBtn" disabled><i class="fa-solid fa-flag-checkered fa-2x"></i></button>
+      <button id="clearLapsBtn" disabled><i class="fa-solid fa-trash fa-2x"></i></button>
+    </div>
+
+    <ul id="laps"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
